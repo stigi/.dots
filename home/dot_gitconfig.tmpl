@@ -17,8 +17,10 @@
   gpgsign = true
 {{- end }}
 
+{{- if eq .chezmoi.os "darwin" }}
 [credential]
   helper = osxkeychain
+{{- end }}
 
 # Work identity for any repo with a pitch-io remote
 [includeIf "hasconfig:remote.*.url:https://github.com/pitch-io/**"]
@@ -137,14 +139,24 @@
     maxStack = 50
     oneFixupPerCommit = true
     fixupTargetAlwaysSHA = true
+{{- /* Homebrew installs interactive-rebase-tool on macOS. Linux has no apt package for it. */}}
+{{- if or (eq .chezmoi.os "darwin") (lookPath "interactive-rebase-tool") }}
 [sequence]
 	editor = interactive-rebase-tool
+{{- end }}
 [diff]
 	algorithm = patience
 	context = 10
+{{- $gh := "gh" }}
+{{- if eq .chezmoi.os "darwin" }}{{ $gh = "/opt/homebrew/bin/gh" }}{{ end }}
 [credential "https://github.com"]
-	helper = 
-	helper = !/opt/homebrew/bin/gh auth git-credential
+	helper =
+	helper = !{{ $gh }} auth git-credential
 [credential "https://gist.github.com"]
-	helper = 
-	helper = !/opt/homebrew/bin/gh auth git-credential
+	helper =
+	helper = !{{ $gh }} auth git-credential
+
+# Settings for this machine only, for example safe.directory. chezmoi does not manage this file.
+# The last include wins, so these settings override the settings above.
+[include]
+	path = ~/.gitconfig.local

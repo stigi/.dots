@@ -16,6 +16,23 @@ chezmoi asks for the git author name and email, and if the Mac is a Pitch work m
 2. It writes the files into the home directory.
 3. It installs the vim plugins.
 
+On a Debian or Ubuntu server, install chezmoi into `~/.local/bin`, then look at the changes before you apply them:
+
+```sh
+sh -c "$(curl -fsLS get.chezmoi.io)" -- -b ~/.local/bin init stigi/.dots
+chezmoi diff
+chezmoi apply
+```
+
+On Linux, these differences apply:
+
+- chezmoi installs the packages with apt, and only the missing ones. apt needs sudo. If apt fails, `chezmoi apply` continues and shows a warning.
+- apt has no package for starship, z and interactive-rebase-tool. Install them by hand if you need them. Git uses interactive-rebase-tool only if it is on the `PATH` when chezmoi writes `~/.gitconfig`.
+- The Homebrew, Secretive, asdf and Keychain parts are skipped. Give an empty signing key if the machine has no signing key.
+- git uses `gh` as the credential helper for GitHub. Run `gh auth login` first.
+
+On all machines, `~/.gitconfig` includes `~/.gitconfig.local` last. Put the settings for one machine there, for example `safe.directory`. chezmoi does not manage this file.
+
 ## SSH keys
 
 [Secretive](https://github.com/maxgoedjen/secretive) keeps the SSH keys in the Secure Enclave. chezmoi installs it. `~/.zshenv` sets `SSH_AUTH_SOCK` to the Secretive agent, thus `ssh` and git signatures use it.
