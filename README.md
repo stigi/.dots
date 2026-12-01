@@ -12,9 +12,14 @@ sh -c "$(curl -fsLS get.chezmoi.io)" -- init --apply stigi/.dots
 
 chezmoi asks for the git author name and email, and if the Mac is a Pitch work machine. Then it does these steps:
 
-1. It installs [Homebrew](https://brew.sh) and the packages that the dotfiles use.
+1. It installs [Homebrew](https://brew.sh) and the packages that the dotfiles use. This includes the apps Secretive, Tinycast and [Xcodes](https://www.xcodes.app). Homebrew adopts an app that you installed by hand.
 2. It writes the files into the home directory.
 3. It installs the vim plugins.
+
+After that, do these steps by hand:
+
+- Open Xcodes and install Xcode. Xcode needs your Apple ID.
+- Install [Rex](https://www.superlogical.com) from its beta invite link. It has no Homebrew package.
 
 On a Debian or Ubuntu server, install chezmoi into `~/.local/bin`, then look at the changes before you apply them:
 
