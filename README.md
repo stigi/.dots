@@ -10,12 +10,15 @@ On a new Mac:
 sh -c "$(curl -fsLS get.chezmoi.io)" -- init --apply stigi/.dots
 ```
 
-chezmoi asks for the git author name and email, if the Mac is a Pitch work machine, and if it uses the Forgejo server. Then it does these steps:
+chezmoi asks for the git author name and email, if the Mac is a Pitch work machine, if it uses the Forgejo server, and the name of the Mac. Press Enter to keep the current name. Then it does these steps:
 
 1. It installs [Homebrew](https://brew.sh) and the packages that the dotfiles use. This includes the apps Secretive, Tinycast and [Xcodes](https://www.xcodes.app). Homebrew adopts an app that you installed by hand.
 2. It writes the files into the home directory.
 3. It installs the vim plugins and [Claude Code](https://claude.com/claude-code).
 4. It guides you through the Secretive keys. See [SSH keys](#ssh-keys).
+5. It renames the Mac, if the name changed. This needs sudo.
+
+To change an answer later, for example the name of the Mac, run `chezmoi init --prompt`, then `chezmoi apply`.
 
 After that, do these steps by hand:
 

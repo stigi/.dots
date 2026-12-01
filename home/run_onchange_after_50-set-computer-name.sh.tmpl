@@ -1,0 +1,19 @@
+{{- if and (eq .chezmoi.os "darwin") (index . "computerName") -}}
+#!/usr/bin/env bash
+# Set the Mac's name to the computerName in the chezmoi config.
+# chezmoi runs this script again when the name changes. Change it with `chezmoi init --prompt`.
+set -e
+
+name={{ .computerName | quote }}
+# The local host name (name.local) allows only letters, digits and hyphens.
+local_name="$(sed -E 's/[^A-Za-z0-9-]+/-/g; s/-+/-/g; s/^-|-$//g' <<<"$name")"
+
+if [ "$(scutil --get ComputerName 2>/dev/null)" = "$name" ] &&
+   [ "$(scutil --get LocalHostName 2>/dev/null)" = "$local_name" ]; then
+  exit 0
+fi
+
+echo "Renaming this Mac to \"$name\" ($local_name.local). This needs sudo."
+sudo scutil --set ComputerName "$name"
+sudo scutil --set LocalHostName "$local_name"
+{{- end }}

@@ -12,6 +12,11 @@
 {{- if eq .chezmoi.os "darwin" -}}
 {{-   $forgejo = promptBoolOnce . "forgejo" "Use the Forgejo server git.ullrich.is on this machine" -}}
 {{- end -}}
+{{- /* The Mac's name. The default is the current name, so Enter keeps it. `chezmoi init --prompt` asks again. */ -}}
+{{- $computerName := "" -}}
+{{- if eq .chezmoi.os "darwin" -}}
+{{-   $computerName = promptStringOnce . "computerName" "Computer name" (output "scutil" "--get" "ComputerName" | trim) -}}
+{{- end -}}
 {{- /* Host aliases for the starship prompt. Add them to [data.hostAliases] in the local chezmoi.toml. */ -}}
 {{- $hostAliases := dict -}}
 {{- if hasKey . "hostAliases" -}}
@@ -35,6 +40,7 @@ sourceDir = {{ .chezmoi.workingTree | quote }}
   signingkey = {{ $signingkey | quote }}
   work = {{ $work }}
   workEmail = {{ $workEmail | quote }}
+  computerName = {{ $computerName | quote }}
   forgejo = {{ $forgejo }}
 
 [data.hostAliases]
