@@ -38,7 +38,7 @@ On Linux, these differences apply:
 
 - chezmoi installs the packages with apt, and only the missing ones. apt needs sudo. If apt fails, `chezmoi apply` continues and shows a warning.
 - apt has no package for starship, z and interactive-rebase-tool. Install them by hand if you need them. Git uses interactive-rebase-tool only if it is on the `PATH` when chezmoi writes `~/.gitconfig`.
-- The Homebrew, Secretive, asdf and Keychain parts are skipped. Give an empty signing key if the machine has no signing key.
+- The Homebrew, Secretive, asdf and Keychain parts, Claude Code, the computer name and the macOS settings are skipped. chezmoi does not ask about Forgejo or the computer name. Give an empty signing key if the machine has no signing key.
 - git uses `gh` as the credential helper for GitHub. Run `gh auth login` first.
 
 On all machines, `~/.gitconfig` includes `~/.gitconfig.local` last. Put the settings for one machine there, for example `safe.directory`. chezmoi does not manage this file.
