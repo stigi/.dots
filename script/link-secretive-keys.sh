@@ -10,9 +10,15 @@ keys_dir="$data_dir/PublicKeys"
 link_dir="$HOME/.ssh/secretive"
 
 # The agent is the source of truth. Secretive can keep the .pub file of a deleted key.
-if ! agent_keys="$(SSH_AUTH_SOCK="$data_dir/socket.ssh" ssh-add -L 2>/dev/null)"; then
-  fail 'The Secretive agent has no keys. Open Secretive and make a key first.'
-fi
+# ssh-add exits with 1 if the agent has no keys, and with 2 if it cannot reach the agent.
+# Keep the links only if the agent is not reachable: then the links can still be correct.
+agent_keys="$(SSH_AUTH_SOCK="$data_dir/socket.ssh" ssh-add -L 2>/dev/null)"
+case $? in
+  0) ;;
+  1) agent_keys=''
+     info 'The Secretive agent has no keys. Removing all links.' ;;
+  *) fail 'Cannot reach the Secretive agent. Open Secretive and let it install its agent.' ;;
+esac
 
 mkdir -p "$link_dir"
 chmod 700 "$HOME/.ssh" "$link_dir"

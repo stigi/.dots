@@ -15,6 +15,15 @@
 
 sourceDir = {{ .chezmoi.workingTree | quote }}
 
+{{- if eq .chezmoi.os "darwin" }}
+
+# Link the Secretive keys before chezmoi reads the source state, so a deleted key
+# loses its link and .chezmoiignore sees the current keys.
+[hooks.apply.pre]
+  command = "bash"
+  args = ["-c", {{ printf "%q >/dev/null 2>&1 || true" (joinPath .chezmoi.workingTree "script/link-secretive-keys.sh") | quote }}]
+{{- end }}
+
 [data]
   name = {{ $name | quote }}
   email = {{ $email | quote }}
