@@ -10,7 +10,7 @@ On a new Mac:
 sh -c "$(curl -fsLS get.chezmoi.io)" -- init --apply stigi/.dots
 ```
 
-chezmoi asks for the git author name and email, and if the Mac is a Pitch work machine. Then it does these steps:
+chezmoi asks for the git author name and email, if the Mac is a Pitch work machine, and if it uses the Forgejo server. Then it does these steps:
 
 1. It installs [Homebrew](https://brew.sh) and the packages that the dotfiles use. This includes the apps Secretive, Tinycast and [Xcodes](https://www.xcodes.app). Homebrew adopts an app that you installed by hand.
 2. It writes the files into the home directory.
@@ -54,8 +54,8 @@ These are the steps that the guide does with you:
    |---|---|---|
    | `github` | Require Authentication | Login to GitHub. |
    | `github-signing` | Notify | Signs commits and tags. Give `~/.ssh/secretive/github-signing.pub` as the signing key when chezmoi asks. |
-   | `git.ullrich.is` | Require Authentication | Login to the Forgejo server. |
-   | `git.ullrich.is-signing` | Notify | Signs commits and tags in repositories with a `git.ullrich.is` remote. |
+   | `git.ullrich.is` | Require Authentication | Login to the Forgejo server. Only if the Mac uses Forgejo. |
+   | `git.ullrich.is-signing` | Notify | Signs commits and tags in repositories with a `git.ullrich.is` remote. Only if the Mac uses Forgejo. |
 
    A Pitch work machine also needs a key with the name `pitch-signing` (Notify), and a key with the comment `<work email> - Github` (Require Authentication) for the GitHub account for work.
 

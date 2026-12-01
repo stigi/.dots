@@ -7,6 +7,11 @@
 {{- if $work -}}
 {{-   $workEmail = promptStringOnce . "workEmail" "Pitch email address" -}}
 {{- end -}}
+{{- /* Forgejo uses the Secretive keys, thus only macOS asks. */ -}}
+{{- $forgejo := false -}}
+{{- if eq .chezmoi.os "darwin" -}}
+{{-   $forgejo = promptBoolOnce . "forgejo" "Use the Forgejo server git.ullrich.is on this machine" -}}
+{{- end -}}
 {{- /* Host aliases for the starship prompt. Add them to [data.hostAliases] in the local chezmoi.toml. */ -}}
 {{- $hostAliases := dict -}}
 {{- if hasKey . "hostAliases" -}}
@@ -30,6 +35,7 @@ sourceDir = {{ .chezmoi.workingTree | quote }}
   signingkey = {{ $signingkey | quote }}
   work = {{ $work }}
   workEmail = {{ $workEmail | quote }}
+  forgejo = {{ $forgejo }}
 
 [data.hostAliases]
 {{- range $host, $alias := $hostAliases }}
