@@ -11,7 +11,8 @@ if command -v brew >/dev/null 2>&1; then
   # adopt: true takes over an app that was installed by hand before Homebrew.
   casks=''
   if [ "$(uname -s)" = Darwin ]; then
-    casks='cask "secretive", args: { adopt: true }
+    casks='cask "jordanbaird-ice", args: { adopt: true }
+cask "secretive", args: { adopt: true }
 cask "tinycast", args: { adopt: true }
 cask "xcodes-app", args: { adopt: true }'
   fi
