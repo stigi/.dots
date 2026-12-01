@@ -1,0 +1,22 @@
+{{- if eq .chezmoi.os "darwin" -}}
+#!/usr/bin/env bash
+# Turn off Caps Lock on each connected keyboard, like System Settings > Keyboard >
+# Keyboard Shortcuts > Modifier Keys > Caps Lock: No Action. macOS keeps the setting
+# for each keyboard and applies it at login and when the keyboard connects.
+# chezmoi runs this script on each apply, so an apply with a new keyboard connected adds it.
+set -e
+
+# Caps Lock (0x700000039) does nothing (0x700000000).
+mapping='<dict><key>HIDKeyboardModifierMappingSrc</key><integer>30064771129</integer><key>HIDKeyboardModifierMappingDst</key><integer>30064771072</integer></dict>'
+
+# The key is com.apple.keyboard.modifiermapping.<vendor ID>-<product ID>-0 in decimal.
+# The internal keyboard of a Mac with Apple silicon has the IDs 0 and 0.
+hidutil list --matching '{"PrimaryUsagePage":1,"PrimaryUsage":6}' |
+  awk '/^Devices:/ { exit } $1 ~ /^0x/ { print $1, $2 }' | sort -u |
+  while read -r vendor product; do
+    defaults -currentHost write -g "com.apple.keyboard.modifiermapping.$((vendor))-$((product))-0" -array "$mapping"
+  done
+
+# Apply it now. Without this, the setting works only after the next login.
+hidutil property --set "{\"UserKeyMapping\":[{\"HIDKeyboardModifierMappingSrc\":30064771129,\"HIDKeyboardModifierMappingDst\":30064771072}]}" >/dev/null
+{{- end }}
