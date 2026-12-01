@@ -10,5 +10,9 @@ set -e
 defaults write -g KeyRepeat -int 2         # 30 ms between repeats
 defaults write -g InitialKeyRepeat -int 15 # 225 ms until the first repeat
 
+# Keyboard navigation: Tab moves the focus to all controls, not only to text fields.
+defaults write -g AppleKeyboardUIMode -int 2
+
 echo "macOS settings written. Log out and in again for the key repeat to change."
+echo "Quit and open apps again for the keyboard navigation to change."
 {{- end }}
