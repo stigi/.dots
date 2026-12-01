@@ -14,7 +14,7 @@ chezmoi asks for the git author name and email, and if the Mac is a Pitch work m
 
 1. It installs [Homebrew](https://brew.sh) and the packages that the dotfiles use. This includes the apps Secretive, Tinycast and [Xcodes](https://www.xcodes.app). Homebrew adopts an app that you installed by hand.
 2. It writes the files into the home directory.
-3. It installs the vim plugins.
+3. It installs the vim plugins and [Claude Code](https://claude.com/claude-code).
 
 After that, do these steps by hand:
 
