@@ -1,0 +1,15 @@
+{{- if eq .chezmoi.os "darwin" -}}
+#!/usr/bin/env bash
+# The Dock: hide it, magnify the icons under the pointer, and remove all app and
+# folder shortcuts and the recent apps.
+# chezmoi runs this script again only when its content changes, so apps that you
+# add to the Dock later stay. A change to this script clears the Dock again.
+set -e
+
+defaults write com.apple.dock autohide -bool true
+defaults write com.apple.dock magnification -bool true
+defaults write com.apple.dock persistent-apps -array
+defaults write com.apple.dock persistent-others -array
+defaults write com.apple.dock show-recents -bool false
+killall Dock
+{{- end }}

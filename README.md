@@ -87,6 +87,7 @@ IdentitiesOnly yes
 | `script/link-secretive-keys.sh` | Links the Secretive public keys into `~/.ssh/secretive`. `chezmoi apply` runs it. |
 | `home/run_after_40-setup-secretive-keys.sh.tmpl` | The guide through the Secretive keys. |
 | `home/run_onchange_after_60-macos-defaults.sh.tmpl` | The macOS settings. Add more `defaults write` lines here. |
+| `home/run_onchange_after_61-macos-dock.sh.tmpl` | The Dock settings. A change to this script clears the Dock. |
 | `home/run_after_65-disable-caps-lock.sh.tmpl` | Turns off Caps Lock on each connected keyboard. Connect a new keyboard, then run `chezmoi apply`. |
 
 The zsh components load in three steps:

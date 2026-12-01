@@ -2,21 +2,13 @@
 #!/usr/bin/env bash
 # macOS settings. chezmoi runs this script again each time its content changes.
 # Some settings take effect only after you log out and in again.
+# The Dock has its own script, so a change here does not clear the Dock.
 set -e
 
 # Keyboard: the fastest key repeat and the shortest delay until repeat
 # that System Settings offers. Lower values work too, but System Settings cannot show them.
 defaults write -g KeyRepeat -int 2         # 30 ms between repeats
 defaults write -g InitialKeyRepeat -int 15 # 225 ms until the first repeat
-
-# Dock: hide it, magnify the icons under the pointer, and remove all app and folder shortcuts and the recent apps.
-# chezmoi clears the shortcuts only when this script changes, so apps you add later stay.
-defaults write com.apple.dock autohide -bool true
-defaults write com.apple.dock magnification -bool true
-defaults write com.apple.dock persistent-apps -array
-defaults write com.apple.dock persistent-others -array
-defaults write com.apple.dock show-recents -bool false
-killall Dock
 
 echo "macOS settings written. Log out and in again for the key repeat to change."
 {{- end }}
