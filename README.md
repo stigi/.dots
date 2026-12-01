@@ -17,6 +17,7 @@ chezmoi asks for the git author name and email, if the Mac is a Pitch work machi
 3. It installs the vim plugins and [Claude Code](https://claude.com/claude-code).
 4. It guides you through the Secretive keys. See [SSH keys](#ssh-keys).
 5. It renames the Mac, if the name changed. This needs sudo.
+6. It writes the macOS settings: the fastest key repeat and the shortest delay until repeat, and a hidden, magnifying Dock without shortcuts. Log out and in again to use the key repeat.
 
 To change an answer later, for example the name of the Mac, run `chezmoi init --prompt`, then `chezmoi apply`.
 
@@ -85,6 +86,7 @@ IdentitiesOnly yes
 | `script/install-android.sh` | Optional Android setup. Run it manually. |
 | `script/link-secretive-keys.sh` | Links the Secretive public keys into `~/.ssh/secretive`. `chezmoi apply` runs it. |
 | `home/run_after_40-setup-secretive-keys.sh.tmpl` | The guide through the Secretive keys. |
+| `home/run_onchange_after_60-macos-defaults.sh.tmpl` | The macOS settings. Add more `defaults write` lines here. |
 
 The zsh components load in three steps:
 
