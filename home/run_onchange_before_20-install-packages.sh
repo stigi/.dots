@@ -27,6 +27,7 @@ brew "git-interactive-rebase-tool"
 brew "git-lfs"
 brew "starship"
 brew "tmux"
+brew "worktrunk"
 brew "z"
 $casks
 BREWFILE
@@ -34,7 +35,7 @@ BREWFILE
 fi
 
 # Debian and Ubuntu: apt. Install only the missing packages, so a run with
-# all packages present needs no sudo. starship, z and interactive-rebase-tool
+# all packages present needs no sudo. starship, z, interactive-rebase-tool and worktrunk
 # have no apt package in Ubuntu; install them separately if you need them.
 if command -v apt-get >/dev/null 2>&1; then
   missing=()
