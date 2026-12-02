@@ -13,6 +13,14 @@ defaults write -g InitialKeyRepeat -int 15 # 225 ms until the first repeat
 # Keyboard navigation: Tab moves the focus to all controls, not only to text fields.
 defaults write -g AppleKeyboardUIMode -int 2
 
+# Cmd + ` moves the focus to the next window of the app, as on a US keyboard.
+# This is System Settings > Keyboard > Keyboard Shortcuts > Keyboard > "Move focus to next window".
+# The parameters are the character (96 is `), the key code (50 is the ` key) and Cmd (1048576).
+defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add 27 \
+  '{ enabled = 1; value = { parameters = (96, 50, 1048576); type = standard; }; }'
+# Apply the shortcuts now, without logging out.
+/System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u
+
 echo "macOS settings written. Log out and in again for the key repeat to change."
 echo "Quit and open apps again for the keyboard navigation to change."
 {{- end }}
