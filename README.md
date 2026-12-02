@@ -82,6 +82,7 @@ IdentitiesOnly yes
 |---|---|
 | `home/` | The chezmoi source state. `.chezmoiroot` points to this folder. |
 | `home/dot_config/exact_zsh/` | The zsh components. `~/.zshrc` loads them from `~/.config/zsh`. |
+| `home/dot_config/nvim/init.lua` | The Neovim config: a file browser (nvim-tree), search (fzf-lua) and language servers (LSP) for the ones that are installed. Neovim downloads the plugins on the first start. Press Space to see the shortcuts. |
 | `home/.chezmoiignore` | The files that only a Pitch work machine gets. |
 | `script/install-android.sh` | Optional Android setup. Run it manually. |
 | `script/link-secretive-keys.sh` | Links the Secretive public keys into `~/.ssh/secretive`. `chezmoi apply` runs it. |
