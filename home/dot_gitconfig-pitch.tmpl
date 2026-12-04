@@ -6,7 +6,9 @@
   # Pitch repositories use the GitHub account for work. Its Secretive key has the comment
   # "<work email> - Github". script/link-secretive-keys.sh makes this link.
   # -F /dev/null ignores ~/.ssh/config. With that file, ssh offers the key of the personal account first.
-  sshCommand = ssh -F /dev/null -o IdentitiesOnly=yes -o IdentityAgent=~/Library/Containers/com.maxgoedjen.Secretive.SecretAgent/Data/socket.ssh -i ~/.ssh/secretive/{{ .workEmail }}-Github.pub
+  # ControlMaster reuses one connection for 10 minutes, so the key signs once per connection.
+  # The socket name cm-pitch-* differs from the personal account's cm-*, so the two never share a login.
+  sshCommand = ssh -F /dev/null -o IdentitiesOnly=yes -o IdentityAgent=~/Library/Containers/com.maxgoedjen.Secretive.SecretAgent/Data/socket.ssh -i ~/.ssh/secretive/{{ .workEmail }}-Github.pub -o ControlMaster=auto -o ControlPath=~/.ssh/cm-pitch-%C -o ControlPersist=10m
 [gpg]
   format = ssh
 [gpg "ssh"]
