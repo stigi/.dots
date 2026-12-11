@@ -32,7 +32,7 @@
 # chezmoi writes this file only if the Secretive key exists, see .chezmoiignore.
 [includeIf "hasconfig:remote.*.url:https://git.ullrich.is/**"]
   path = .gitconfig-git.ullrich.is
-[includeIf "hasconfig:remote.*.url:git@git.ullrich.is:**"]
+[includeIf "hasconfig:remote.*.url:git@git.ullrich.is:*/**"]
   path = .gitconfig-git.ullrich.is
 [includeIf "hasconfig:remote.*.url:ssh://git@git.ullrich.is/**"]
   path = .gitconfig-git.ullrich.is
