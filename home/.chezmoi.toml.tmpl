@@ -25,6 +25,10 @@
 
 sourceDir = {{ .chezmoi.workingTree | quote }}
 
+# Write files with mode 644 and directories with 755, also where the login umask is 002 (Ubuntu).
+# This is the macOS default. It must come before the first table, or TOML puts it in that table.
+umask = 0o022
+
 {{- if eq .chezmoi.os "darwin" }}
 
 # Link the Secretive keys before chezmoi reads the source state, so a deleted key
