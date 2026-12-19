@@ -135,6 +135,10 @@ vim.lsp.config("lua_ls", {
   },
 })
 
+-- Neovim opens .edn files as filetype "clojure"; lspconfig's extra "edn" entry only
+-- triggers an "Unknown filetype" warning in :checkhealth.
+vim.lsp.config("clojure_lsp", { filetypes = { "clojure" } })
+
 for _, name in ipairs(servers) do
   local cmd = (vim.lsp.config[name] or {}).cmd
   if type(cmd) == "function" or (type(cmd) == "table" and vim.fn.executable(cmd[1]) == 1) then
