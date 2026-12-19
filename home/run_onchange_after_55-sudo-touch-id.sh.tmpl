@@ -6,8 +6,20 @@ set -e
 
 file=/etc/pam.d/sudo_local
 content='# sudo_local: local config file which survives system update and is included for sudo
-# Written by chezmoi: Touch ID for sudo.
-auth       sufficient     pam_tid.so'
+# Written by chezmoi: Touch ID for sudo.'
+
+# pam_reattach lets Touch ID work in tmux. ignore_ssh skips it over SSH, where Touch ID
+# can't work. The package script installs it; without it, Touch ID works outside tmux only.
+for prefix in /opt/homebrew /usr/local; do
+  if [ -f "$prefix/lib/pam/pam_reattach.so" ]; then
+    content="$content
+auth       optional       $prefix/lib/pam/pam_reattach.so ignore_ssh"
+    break
+  fi
+done
+
+content="$content
+auth       sufficient     pam_tid.so"
 
 if [ "$(cat "$file" 2>/dev/null)" = "$content" ]; then
   exit 0

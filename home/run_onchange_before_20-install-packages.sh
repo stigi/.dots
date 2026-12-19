@@ -7,11 +7,13 @@ set -e
 if [ -x /opt/homebrew/bin/brew ]; then eval "$(/opt/homebrew/bin/brew shellenv)"; fi
 if [ -x /usr/local/bin/brew ]; then eval "$(/usr/local/bin/brew shellenv)"; fi
 if command -v brew >/dev/null 2>&1; then
-  # The apps (casks) are for macOS only. Homebrew on Linux installs only the formulae.
+  # The apps (casks) and pam-reattach are for macOS only. Homebrew on Linux installs
+  # only the other formulae. pam-reattach lets Touch ID for sudo work in tmux.
   # adopt: true takes over an app that was installed by hand before Homebrew.
-  casks=''
+  macos=''
   if [ "$(uname -s)" = Darwin ]; then
-    casks='cask "jordanbaird-ice", args: { adopt: true }
+    macos='brew "pam-reattach"
+cask "jordanbaird-ice", args: { adopt: true }
 cask "secretive", args: { adopt: true }
 cask "tinycast", args: { adopt: true }
 cask "xcodes-app", args: { adopt: true }'
@@ -32,7 +34,7 @@ brew "starship"
 brew "tmux"
 brew "worktrunk"
 brew "z"
-$casks
+$macos
 BREWFILE
   exit 0
 fi
